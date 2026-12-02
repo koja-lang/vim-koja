@@ -54,9 +54,9 @@ function! GetKojaIndent() abort
   let l:ind = indent(l:plnum)
   let l:sw = shiftwidth()
 
-  " Single-line guard: `if cond ... end` on one line — don't indent.
+  " Do not indent when `if cond ... end` appears on one line.
   if l:pline =~# s:single_line
-    " no change
+    " Keep the current indent.
   elseif l:pline =~# s:block_openers || l:pline =~# s:arrow_end
     let l:ind += l:sw
   endif

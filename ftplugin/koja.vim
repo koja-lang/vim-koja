@@ -17,16 +17,16 @@ setlocal suffixesadd=.koja,.kojs
 
 compiler koja
 
-" matchit support — jump between block delimiters with %
+" Enable matchit support to jump between block delimiters with %.
 if !exists("loaded_matchit")
   silent! packadd matchit
 endif
 if exists("loaded_matchit")
-  " Every block opener is closed by the same `end`, so they must all share ONE
-  " match group. matchit only counts nesting within a single group, so the
-  " older per-opener groups (`fn:end`, `match:end`, ...) made `%` stop at the
-  " first `end` rather than the matching one. `when` is deliberately excluded —
-  " it is an inline match-arm guard (`x when cond ->`), not a block keyword.
+  " The same `end` keyword closes every block opener, so all openers must share
+  " one match group. matchit only counts nesting within a single group. Separate
+  " groups per opener made `%` stop at the first `end` instead of the matching
+  " one. Exclude `when` because it is an inline match-arm guard
+  " (`x when cond ->`), not a block keyword.
   let b:match_words =
         \ '\<\%(fn\|test\|struct\|enum\|builtin\|impl\|extend\|protocol\|if\|match\|cond\|for\|loop\|while\|receive\)\>'
         \ . ':\<\%(else\|after\)\>'
