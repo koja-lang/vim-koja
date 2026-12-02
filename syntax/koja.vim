@@ -15,7 +15,8 @@ syn sync fromstart
 
 " --- Keywords ---------------------------------------------------------------
 
-syn keyword kojaKeyword     after alias as break builtin const end enum extend fn for impl
+syn keyword kojaKeyword     after alias as break builtin const end extend fn for impl
+syn keyword kojaEnumKw      enum nextgroup=kojaEnumHeader skipwhite
 syn keyword kojaKeyword     in priv protocol receive return spawn struct type
 syn keyword kojaConditional cond else if match when
 syn keyword kojaRepeat      for loop while
@@ -33,7 +34,7 @@ syn match kojaAnnotation    /@\w\+/
 " --- Types (PascalCase identifiers) -----------------------------------------
 
 syn keyword kojaPrimitiveType Binary Bits Bool Float Float32 Float64 Int Int8 Int16 Int32 Int64 String UInt8 UInt16 UInt32 UInt64
-syn match kojaType          /\<[A-Z][A-Za-z0-9]*\>/
+syn match kojaType          /\<[A-Z][A-Za-z0-9_]*\>/
 
 " --- Constants (ALL_CAPS identifiers) ---------------------------------------
 
@@ -66,19 +67,34 @@ syn match kojaFunctionRef    /&[A-Za-z_][A-Za-z0-9_.]*\/\d\+/
 " `HTTP.Headers.new()`, `alias JSON.Encoder as JSONEncoder`. Match a PascalCase
 " identifier followed by `.PascalCase` (lookahead via \ze keeps the dot out).
 
-syn match kojaModuleQualifier /\<[A-Z][A-Za-z0-9]*\ze\.[A-Z]/
+syn match kojaModuleQualifier /\<[A-Z][A-Za-z0-9_]*\ze\.[A-Z]/
 
 " `alias Pkg.func` and `alias Pkg.CONST` have no PascalCase after the dot.
 " The lookbehind, not \zs, starts the match on the head so it beats the
 " ALL_CAPS constant rule for `alias JSON.decode`.
-syn match kojaModuleQualifier /\%(\<alias\s\+\)\@<=[A-Z][A-Za-z0-9]*\ze\.\%(\l\|[A-Z][A-Z0-9_]\+\>\)/
+syn match kojaModuleQualifier /\%(\<alias\s\+\)\@<=[A-Z][A-Za-z0-9_]*\ze\.\%(\l\|[A-Z][A-Z0-9_]\+\>\)/
+
+" --- ALL_CAPS type names, struct literals, and qualified variants -----------
+" Defined after `kojaModuleConst` so ALL_CAPS types and variants beat the
+" generic constant rule while bare constants stay highlighted as constants.
+
+syn match kojaType          /\%(\<\%(struct\|enum\|protocol\|builtin\|type\|extend\|impl\|for\)\s\+\)\@<=[A-Z][A-Za-z0-9_]*\>\ze\%(\.[A-Z]\)\@!/
+syn match kojaType          /\<[A-Z][A-Za-z0-9_]*\ze{/
+syn match kojaType          /\.\@<=[A-Z][A-Za-z0-9_]*\>\ze\%(\.[A-Z]\)\@!/
+syn match kojaModuleConst   /\%(\<const\s\+\%([A-Z][A-Za-z0-9_]*\.\)*\)\@<=[A-Z][A-Z0-9_]\{1,}\>\ze\%(\.[A-Z]\)\@!/
+
+" Highlight ALL_CAPS enum variant declarations (such as `HTTP1_0`) as types
+" inside the leading variant list of an `enum` block.
+syn match  kojaEnumHeader   /.\+$/ contained contains=kojaType,kojaModuleQualifier,kojaPrimitiveType,kojaOperator,kojaComment nextgroup=kojaEnumVariants skipnl
+syn region kojaEnumVariants transparent contained start=/^\ze\s*\%(@\|\<\%(end\|fn\|priv\|const\|test\|struct\|enum\|protocol\)\>\)\@!/ end=/^\s*\%(@\|\<\%(end\|fn\|priv\|const\|test\|struct\|enum\|protocol\)\>\)/me=s-1 contains=TOP
+syn match  kojaEnumVariant  /\%(^\s*\)\@<=[A-Z][A-Za-z0-9_]*\>\ze\s*\%($\|[#({]\)/ contained containedin=kojaEnumVariants
 
 " --- Typed assignments (x: Type = value) ------------------------------------
 " Require a real type head after ':' (PascalCase type name or `fn`), so prose
 " like `key: value` in docstrings does not match.
 
 syn match kojaTypeSep         /:/ contained
-syn match kojaTypedAssign     /\<\l\w\+\s*:\s*\([A-Z][A-Za-z0-9]*\|fn\)/ contains=kojaTypeSep
+syn match kojaTypedAssign     /\<\l\w\+\s*:\s*\([A-Z][A-Za-z0-9_]*\|fn\)/ contains=kojaTypeSep
 
 " --- Operators --------------------------------------------------------------
 
@@ -100,6 +116,7 @@ syn keyword kojaTodo        TODO FIXME XXX NOTE HACK contained
 " --- Highlight links --------------------------------------------------------
 
 hi def link kojaKeyword       Keyword
+hi def link kojaEnumKw        Keyword
 hi def link kojaConditional   Conditional
 hi def link kojaRepeat        Repeat
 hi def link kojaOperatorKw    Keyword
@@ -110,6 +127,7 @@ hi def link kojaSelf          Constant
 hi def link kojaBinaryMod     Number
 hi def link kojaPrimitiveType  Type
 hi def link kojaType          Type
+hi def link kojaEnumVariant   Type
 hi def link kojaModuleConst   Constant
 hi def link kojaNumber        Number
 hi def link kojaString        String
