@@ -9,7 +9,7 @@ let current_compiler = "koja"
 
 CompilerSet makeprg=koja\ check\ --no-color\ --diagnostics\ short\ %
 
-" Short diagnostics (koja-driver/src/diagnostics.rs), one line each:
+" Short diagnostics from koja-driver/src/diagnostics.rs use one line each.
 "
 "   src/app.koja:5:12: error: type mismatch. Expected `Int`, found `String`
 "   src/app.koja:9:3: warning: unused binding `x`

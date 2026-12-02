@@ -6,11 +6,11 @@ if exists("b:current_syntax")
   finish
 endif
 
-" --- Syntax sync (:help syn-sync) --------------------------------------------
-" Default sync guesses from a line above the viewport; long \"\"\" docstrings
-" confuse that guess when jumping (G, tags, large scrolls), so highlighting
-" toggles wrong until redraw. Sync from buffer start — fine for typical .koja
-" sizes; for huge files, try: syn sync minlines=300 (or higher) instead.
+" --- Syntax sync ------------------------------------------------------------
+" Default sync guesses from a line above the viewport. Long triple-quoted
+" docstrings confuse that guess during jumps (G, tags, large scrolls), so
+" highlighting breaks until a redraw. Syncing from buffer start works well for
+" typical .koja files. For huge files, set `syn sync minlines=300` or higher.
 syn sync fromstart
 
 " --- Keywords ---------------------------------------------------------------
@@ -49,9 +49,10 @@ syn match kojaNumber        /\<0b[01_]\+\>/
 
 " --- Strings ----------------------------------------------------------------
 
-" Vim does not support priority= on :syn region (E475); keyword vs region
-" priority is fixed (:help syn-priority — keywords beat regions). Suppressing
-" keywords inside \"\"\" needs contained keywords or a different approach.
+" Vim does not support `priority=` on `syn region` (E475). Keyword and region
+" priority is fixed so keywords always beat regions (see `syn-priority` in Vim
+" help). Suppressing keywords inside triple-quoted strings requires contained
+" keywords or another approach.
 syn region kojaString       start=/"/ skip=/\\"/ end=/"/ contains=kojaInterpolation,kojaEscape oneline
 syn region kojaMultiString  start=/"""/ end=/"""/ contains=kojaInterpolation,kojaEscape
 syn match  kojaEscape       /\\[nrt\\"#]/ contained
@@ -62,10 +63,10 @@ syn region kojaInterpolation matchgroup=kojaInterpDelim start=/#{/ end=/}/ conta
 syn match kojaFunctionRef    /&[A-Za-z_][A-Za-z0-9_.]*\/\d\+/
 
 " --- Package qualifiers -----------------------------------------------------
-" Packages are PascalCase (`Net`, `HTTP`, `JSON`, `Crypto`, `Global`, ...) and
-" only ever appear as the head of a dotted path: `Net.TCPSocket`,
-" `HTTP.Headers.new()`, `alias JSON.Encoder as JSONEncoder`. Match a PascalCase
-" identifier followed by `.PascalCase` (lookahead via \ze keeps the dot out).
+" Packages use PascalCase (`Net`, `HTTP`, `JSON`, `Crypto`, `Global`) and only
+" appear as the head of a dotted path, such as `Net.TCPSocket`,
+" `HTTP.Headers.new()`, or `alias JSON.Encoder as JSONEncoder`. Match a
+" PascalCase identifier before `.PascalCase` and exclude the dot with `\ze`.
 
 syn match kojaModuleQualifier /\<[A-Z][A-Za-z0-9_]*\ze\.[A-Z]/
 
@@ -89,9 +90,9 @@ syn match  kojaEnumHeader   /.\+$/ contained contains=kojaType,kojaModuleQualifi
 syn region kojaEnumVariants transparent contained start=/^\ze\s*\%(@\|\<\%(end\|fn\|priv\|const\|test\|struct\|enum\|protocol\)\>\)\@!/ end=/^\s*\%(@\|\<\%(end\|fn\|priv\|const\|test\|struct\|enum\|protocol\)\>\)/me=s-1 contains=TOP
 syn match  kojaEnumVariant  /\%(^\s*\)\@<=[A-Z][A-Za-z0-9_]*\>\ze\s*\%($\|[#({]\)/ contained containedin=kojaEnumVariants
 
-" --- Typed assignments (x: Type = value) ------------------------------------
-" Require a real type head after ':' (PascalCase type name or `fn`), so prose
-" like `key: value` in docstrings does not match.
+" --- Typed assignments ------------------------------------------------------
+" Require a real type head (a PascalCase type name or `fn`) after the colon so
+" prose pairs in docstrings do not match.
 
 syn match kojaTypeSep         /:/ contained
 syn match kojaTypedAssign     /\<\l\w\+\s*:\s*\([A-Z][A-Za-z0-9_]*\|fn\)/ contains=kojaTypeSep
