@@ -96,7 +96,7 @@ syn match  kojaEnumVariant  /\%(^\s*\)\@<=[A-Z][A-Za-z0-9_]*\>\ze\s*\%($\|[#({]\
 " type keeps its own highlight.
 
 syn match kojaTypeSep         /:/ contained
-syn match kojaTypedAssign     /\<[a-z_]\w*?\=\s*:\ze\s*\%([A-Z]\|fn\>\)/ contains=kojaTypeSep
+syn match kojaTypedAssign     /\<[a-z_]\w*?\=:\ze\s*\%([A-Z]\|fn\>\)/ contains=kojaTypeSep
 
 " --- Operators --------------------------------------------------------------
 
@@ -109,6 +109,10 @@ syn match kojaOperator      /|/
 syn match kojaOperator      /[+\-*/%]=/
 syn match kojaOperator      /[!=]=\|[<>]=/
 syn match kojaOperator      /\s\zs!\ze\s/
+
+" The ternary `?` and `:` stand alone. A `?` that touches a name is part of
+" the name.
+syn match kojaOperator      /\S\@1<![?:]\S\@!/
 
 " --- Comments ---------------------------------------------------------------
 
