@@ -68,7 +68,7 @@ Supports features for Koja 0.19.
 
 Initial release.
 
-[0.5.1]: https://github.com/koja-lang/vim-koja/compare/v0.5.1...v0.5.2
+[0.5.2]: https://github.com/koja-lang/vim-koja/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/koja-lang/vim-koja/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/koja-lang/vim-koja/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/koja-lang/vim-koja/compare/v0.3.0...v0.4.0
