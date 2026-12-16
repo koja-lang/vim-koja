@@ -92,10 +92,11 @@ syn match  kojaEnumVariant  /\%(^\s*\)\@<=[A-Z][A-Za-z0-9_]*\>\ze\s*\%($\|[#({]\
 
 " --- Typed assignments ------------------------------------------------------
 " Require a real type head (a PascalCase type name or `fn`) after the colon so
-" prose pairs in docstrings do not match.
+" prose pairs in docstrings do not match. The match ends at the colon so the
+" type keeps its own highlight.
 
 syn match kojaTypeSep         /:/ contained
-syn match kojaTypedAssign     /\<\l\w\+\s*:\s*\([A-Z][A-Za-z0-9_]*\|fn\)/ contains=kojaTypeSep
+syn match kojaTypedAssign     /\<[a-z_]\w*?\=\s*:\ze\s*\%([A-Z]\|fn\>\)/ contains=kojaTypeSep
 
 " --- Operators --------------------------------------------------------------
 
