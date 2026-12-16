@@ -90,14 +90,6 @@ syn match  kojaEnumHeader   /.\+$/ contained contains=kojaType,kojaModuleQualifi
 syn region kojaEnumVariants transparent contained start=/^\ze\s*\%(@\|\<\%(end\|fn\|priv\|const\|test\|struct\|enum\|protocol\)\>\)\@!/ end=/^\s*\%(@\|\<\%(end\|fn\|priv\|const\|test\|struct\|enum\|protocol\)\>\)/me=s-1 contains=TOP
 syn match  kojaEnumVariant  /\%(^\s*\)\@<=[A-Z][A-Za-z0-9_]*\>\ze\s*\%($\|[#({]\)/ contained containedin=kojaEnumVariants
 
-" --- Typed assignments ------------------------------------------------------
-" Require a real type head (a PascalCase type name or `fn`) after the colon so
-" prose pairs in docstrings do not match. The match ends at the colon so the
-" type keeps its own highlight.
-
-syn match kojaTypeSep         /:/ contained
-syn match kojaTypedAssign     /\<[a-z_]\w*?\=:\ze\s*\%([A-Z]\|fn\>\)/ contains=kojaTypeSep
-
 " --- Operators --------------------------------------------------------------
 
 syn match kojaOperator      /->/
@@ -144,7 +136,6 @@ hi def link kojaInterpDelim   Special
 hi def link kojaFunctionRef   Function
 hi def link kojaModuleQualifier Include
 hi def link kojaOperator      Operator
-hi def link kojaTypeSep       Operator
 hi def link kojaAnnotation    PreProc
 hi def link kojaComment       Comment
 hi def link kojaTodo          Todo

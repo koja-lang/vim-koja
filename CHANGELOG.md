@@ -7,11 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.5.2] - 2026-12-16
 
+### Changed
+
+- The `:` after a typed name (`name: String`) is now plain text.
+
 ### Fixed
 
 - The ternary `?` and `:` highlight as operators.
 - The type after a typed name (`name: String`, `user: User`) highlights as a type.
-- The `:` after a one-letter name or a name that ends in `?` (`n: Int`, `ready?: Bool`) highlights as an operator.
 
 ## [0.5.1] - 2026-12-01
 
