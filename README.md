@@ -20,7 +20,7 @@ This plugin covers syntax and editing only. For language-server features, pair i
 ## Requirements
 
 - Vim or Neovim.
-- The `koja` compiler on your `$PATH` for `:make`. Installing Koja with [asdf](https://github.com/koja-lang/asdf-koja) provides it. Otherwise, see the [installation guide](https://github.com/koja-lang/koja/blob/main/INSTALLING.md).
+- The `koja` compiler on your `$PATH` for `:make`. See the [installation guide](https://kojalang.org/install/).
 
 ## Installation
 
