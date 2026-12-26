@@ -21,10 +21,10 @@ endif
 
 " Note the patterns are very magic (\v), so word boundaries are bare < >
 " and a backslashed \> would be a literal greater-than.
-let s:block_openers = '\v^\s*(priv\s+)?(fn|test|struct|enum|builtin|impl|extend|protocol|if|match|cond|for|loop|while|receive|after|else|when)>'
+let s:block_openers = '\v^\s*(priv\s+)?(def|fn|test|struct|enum|builtin|impl|extend|protocol|if|match|cond|for|loop|while|receive|after|else|when)>'
 let s:arrow_end     = '\v-\>\s*(#.*)?$'
 let s:dedent_kws    = '\v^\s*(end|else|after|when)>'
-let s:single_line   = '\v<if>.*<end>\s*$'
+let s:closes_on_line = '\v<end>\s*$'
 
 function! s:PrevCodeLine(lnum) abort
   let l:n = a:lnum
@@ -54,8 +54,9 @@ function! GetKojaIndent() abort
   let l:ind = indent(l:plnum)
   let l:sw = shiftwidth()
 
-  " Do not indent when `if cond ... end` appears on one line.
-  if l:pline =~# s:single_line
+  " Do not indent after a block that opens and closes on one line, as in
+  " `fn x -> x + 1 end`.
+  if l:pline =~# s:block_openers && l:pline =~# s:closes_on_line
     " Keep the current indent.
   elseif l:pline =~# s:block_openers || l:pline =~# s:arrow_end
     let l:ind += l:sw

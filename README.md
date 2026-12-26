@@ -10,8 +10,8 @@ A Vim and Neovim plugin for the [Koja programming language](https://github.com/k
 
 - Filetype detection for `.koja` and `.kojs`.
 - Syntax highlighting (keywords, types, strings with interpolation, numbers, annotations, comments).
-- Auto-indentation for block openers (`fn`, `test`, `if`, `match`, `for`, and others) with dedent on `end`, `else`, `after`, and `when`.
-- `matchit` support to jump between block delimiters (`fn` and `end`, `test` and `end`, `if`, `else`, and `end`) with `%`.
+- Auto-indentation for block openers (`def`, `fn`, `test`, `if`, `match`, `for`, and others) with dedent on `end`, `else`, `after`, and `when`.
+- `matchit` support to jump between block delimiters (`def` and `end`, `test` and `end`, `if`, `else`, and `end`) with `%`.
 - `:make` runs `koja check` and loads parsed errors and warnings into the quickfix list.
 - `:compiler kojatest` switches `:make` to `koja test`, so each failed assertion, `fail`, and crash lands in the quickfix list at its line.
 

@@ -15,7 +15,7 @@ syn sync fromstart
 
 " --- Keywords ---------------------------------------------------------------
 
-syn keyword kojaKeyword     after alias as break builtin const end extend fn for impl
+syn keyword kojaKeyword     after alias as break builtin const def end extend fn for impl
 syn keyword kojaEnumKw      enum nextgroup=kojaEnumHeader skipwhite
 syn keyword kojaKeyword     in priv protocol receive return spawn struct type
 syn keyword kojaConditional cond else if match when
@@ -87,7 +87,7 @@ syn match kojaModuleConst   /\%(\<const\s\+\%([A-Z][A-Za-z0-9_]*\.\)*\)\@<=[A-Z]
 " Highlight ALL_CAPS enum variant declarations (such as `HTTP1_0`) as types
 " inside the leading variant list of an `enum` block.
 syn match  kojaEnumHeader   /.\+$/ contained contains=kojaType,kojaModuleQualifier,kojaPrimitiveType,kojaOperator,kojaComment nextgroup=kojaEnumVariants skipnl
-syn region kojaEnumVariants transparent contained start=/^\ze\s*\%(@\|\<\%(end\|fn\|priv\|const\|test\|struct\|enum\|protocol\)\>\)\@!/ end=/^\s*\%(@\|\<\%(end\|fn\|priv\|const\|test\|struct\|enum\|protocol\)\>\)/me=s-1 contains=TOP
+syn region kojaEnumVariants transparent contained start=/^\ze\s*\%(@\|\<\%(end\|def\|fn\|priv\|const\|test\|struct\|enum\|protocol\)\>\)\@!/ end=/^\s*\%(@\|\<\%(end\|def\|fn\|priv\|const\|test\|struct\|enum\|protocol\)\>\)/me=s-1 contains=TOP
 syn match  kojaEnumVariant  /\%(^\s*\)\@<=[A-Z][A-Za-z0-9_]*\>\ze\s*\%($\|[#({]\)/ contained containedin=kojaEnumVariants
 
 " --- Operators --------------------------------------------------------------

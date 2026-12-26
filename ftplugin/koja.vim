@@ -26,9 +26,10 @@ if exists("loaded_matchit")
   " one match group. matchit only counts nesting within a single group. Separate
   " groups per opener made `%` stop at the first `end` instead of the matching
   " one. Exclude `when` because it is an inline match-arm guard
-  " (`x when cond ->`), not a block keyword.
+  " (`x when cond ->`), not a block keyword. Include `rescue` because its
+  " handler closes with `end`.
   let b:match_words =
-        \ '\<\%(fn\|test\|struct\|enum\|builtin\|impl\|extend\|protocol\|if\|match\|cond\|for\|loop\|while\|receive\)\>'
+        \ '\<\%(def\|fn\|test\|struct\|enum\|builtin\|impl\|extend\|protocol\|if\|match\|cond\|for\|loop\|while\|receive\|rescue\)\>'
         \ . ':\<\%(else\|after\)\>'
         \ . ':\<end\>'
   let b:match_skip = 's:comment\|string'

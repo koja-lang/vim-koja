@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Syntax highlighting, auto-indent, and `%` matching for the `def` keyword, which declares a function in Koja 0.22.
+- `%` jumps between `rescue` and the `end` that closes its handler in Koja 0.22.
+
+### Fixed
+
+- A block that opens and closes on one line, such as `fn x -> x + 1 end`, no longer indents the next line.
+
 ## [0.5.2] - 2026-12-16
 
 ### Changed
